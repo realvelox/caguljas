@@ -1,0 +1,1182 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book of Caguljas — Slot Machine</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F2CA50',
+        'on-primary': '#3C2F00',
+        'primary-container': '#D4AF37',
+        'on-primary-container': '#241A00',
+        'secondary': '#DAC58D',
+        'on-secondary': '#3C2F05',
+        'secondary-container': '#544519',
+        'on-secondary-container': '#F7E1A6',
+        'tertiary': '#BFCDFF',
+        'on-tertiary': '#082B72',
+        'tertiary-container': '#1E3366',
+        'on-tertiary-container': '#DBE1FF',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B0D14',
+        'on-background': '#EAE1D4',
+        'surface': '#11141E',
+        'surface-dim': '#0B0D14',
+        'surface-bright': '#262B3D',
+        'surface-container-lowest': '#080A10',
+        'surface-container-low': '#151926',
+        'surface-container': '#1B2030',
+        'surface-container-high': '#23293D',
+        'surface-container-highest': '#2C334A',
+        'on-surface': '#EAE1D4',
+        'surface-variant': '#363020',
+        'on-surface-variant': '#D0C5AF',
+        'outline': '#99907C',
+        'outline-variant': '#3D382B',
+        'inverse-surface': '#EAE1D4',
+        'inverse-on-surface': '#1F1B13',
+        'inverse-primary': '#735C00',
+        'gold-rim': '#D4AF37',
+        'navy-deep': '#0B1120',
+        'win-emerald': '#22C55E',
+        'on-win-emerald': '#052E16',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '320ms',
+        'modal-enter': '280ms',
+        'modal-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'modal-enter': '0ms',
+        'modal-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'modal-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'modal-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+
+    @keyframes torchFlicker {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      30% { opacity: 0.72; transform: scale(1.07); }
+      60% { opacity: 0.42; transform: scale(0.96); }
+    }
+    @keyframes spinRingRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes winSymbolPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(242, 202, 80, 0.9)); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 28px rgba(255, 224, 136, 1)); }
+    }
+    @keyframes expandStretch {
+      0% { transform: scaleY(0.25); opacity: 0.3; filter: brightness(1.8); }
+      60% { transform: scaleY(1.04); opacity: 1; filter: brightness(1.3); }
+      100% { transform: scaleY(1); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes bookFloat {
+      0%, 100% { transform: translateY(0) scale(1.05); filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.9)); }
+      50% { transform: translateY(-7px) scale(1.1); filter: drop-shadow(0 0 34px rgba(242, 202, 80, 1)); }
+    }
+    @keyframes energyWave {
+      0% { transform: scale(0.2); opacity: 0.95; }
+      100% { transform: scale(3.2); opacity: 0; }
+    }
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-7px, 4px); }
+      40% { transform: translate(7px, -5px); }
+      60% { transform: translate(-5px, -3px); }
+      80% { transform: translate(5px, 4px); }
+    }
+    @keyframes winBannerPop {
+      0% { opacity: 0; transform: scale(0.6) translateY(12px); }
+      60% { opacity: 1; transform: scale(1.08) translateY(0); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes logoSwapAnim {
+      0% { opacity: 0; transform: scale(1.25) rotate(-3deg); filter: brightness(2) blur(4px); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); filter: brightness(1) blur(0); }
+    }
+
+    .torch-glow { animation: torchFlicker 2.6s ease-in-out infinite; }
+    .torch-glow-alt { animation: torchFlicker 3.1s ease-in-out 0.5s infinite; }
+    .spin-ring-orbit { animation: spinRingRotate 8s linear infinite; }
+    .symbol-win-active { animation: winSymbolPulse 0.85s ease-in-out infinite; z-index: 20; }
+    .symbol-book-land { animation: bookFloat 1.3s ease-in-out infinite; z-index: 20; }
+    .reel-expand-stretch { animation: expandStretch 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; transform-origin: center center; }
+    .energy-wave { animation: energyWave 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .shake-active { animation: screenShake 0.45s ease-in-out 3; }
+    .win-banner-pop { animation: winBannerPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .logo-swap { animation: logoSwapAnim 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Beveled Casino Hardware Frame & Plaques */
+    .temple-frame {
+      background: linear-gradient(180deg, rgba(11, 13, 20, 0.54) 0%, rgba(17, 20, 30, 0.68) 100%);
+      box-shadow:
+        inset 0 0 42px rgba(0, 0, 0, 0.9),
+        0 0 0 3px #735C00,
+        0 0 0 6px #D4AF37,
+        0 0 0 8px #241A00,
+        0 24px 60px rgba(0, 0, 0, 0.92);
+    }
+    .reel-divider {
+      width: 3px;
+      background: linear-gradient(180deg, #574500 0%, #F2CA50 25%, #917400 50%, #F2CA50 75%, #574500 100%);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    }
+    .anticipation-glow {
+      box-shadow: inset 0 0 36px rgba(242, 202, 80, 0.65), 0 0 28px rgba(242, 202, 80, 0.75);
+    }
+    .casino-plaque {
+      background: linear-gradient(180deg, #1E2436 0%, #0D101A 100%);
+      box-shadow: inset 0 1px 0 rgba(242, 202, 80, 0.3), 0 4px 12px rgba(0, 0, 0, 0.65);
+    }
+    .casino-btn {
+      background: linear-gradient(180deg, #2C334A 0%, #151926 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+    .casino-btn:hover {
+      background: linear-gradient(180deg, #3A425E 0%, #1D2233 100%);
+    }
+    .spin-coin-btn {
+      background: radial-gradient(circle at 35% 30%, #FFEFCC 0%, #F2CA50 38%, #AF8D11 82%, #574500 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.9), inset 0 3px 6px rgba(255, 255, 255, 0.7), 0 0 28px rgba(212, 175, 55, 0.55);
+    }
+    .spin-coin-btn:hover {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.95), inset 0 3px 8px rgba(255, 255, 255, 0.9), 0 0 44px rgba(242, 202, 80, 0.85);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div id="slot-root" class="relative min-h-[1024px] w-full overflow-hidden flex flex-col justify-between bg-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Camera Stage -->
+    <div id="camera-stage" class="relative flex-1 flex flex-col justify-between transition-transform duration-700 ease-out">
+
+      <!-- Layered Egyptian Temple Environments -->
+      <div id="bg-normal" class="absolute inset-0 bg-cover bg-center scale-105 transition-opacity duration-1000" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrCkUsxwSlvDo08pcU-h3DCu-kxv45dc0ukR2yfBffDiwCUSv2TF8H1QTi8vfsTck3rdSyfHYTJ1829dNZJsSSGiTzAvu92MbuSl6Ay7DNfn0h8Aq15x9RQzQDJKJMLbFEqifTY2iU3ujOH4qDtXw-n1wGslFDzUSBRBTQ7AZsnEu7Rk1I5VHDLlAXS69OTsJ0ZfJre8eyG5JmybXcOtHbsJKgWMEaPXUpE7xlDCIzqGLlN5og4&#39;);"></div>
+      <div id="bg-bonus" class="absolute inset-0 bg-cover bg-center scale-105 opacity-0 transition-opacity duration-1000" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrBiQsL7bofpkbJsgLzKnyWInt-6Udto22iZOraxv4lAJwjUvK0WaAu74OxJ72czlGAToMq-Z6VruJVKtpdKvgrqhGIIhIuF5HXRbP5k2AhywYmWcSCP35UVIeFNEfIjbPVo3ZpkIoLyVKMPXfM4VxIwQibK7jrHOckHCXBB_-AEoymUJJv7jDqGD4y-vqq5IJOEgGEkW5pEPIw9pqxRMwyUBK9RmCiLyofrckRSRvSTGwAa4utG&#39;);"></div>
+
+      <!-- Torch Flicker -->
+      <div class="torch-glow absolute -left-20 top-1/4 w-80 h-80 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(255,150,40,0.48) 0%, rgba(255,100,0,0) 70%);"></div>
+      <div class="torch-glow-alt absolute -right-20 top-1/4 w-80 h-80 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(255,150,40,0.48) 0%, rgba(255,100,0,0) 70%);"></div>
+
+      <!-- Ambient & Celebration Particle Canvas -->
+      <canvas id="particle-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+      <!-- Top Header with Custom 3D Game Logo -->
+      <header class="relative z-20 flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-xs bg-surface-container-lowest/75 backdrop-blur-md border-b border-gold-rim/35">
+        <!-- Left: Free Spins & Expanding Symbol HUD -->
+        <div class="flex items-center gap-gutter-sm min-w-[200px]">
+          <div id="free-spins-hud" class="hidden items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg uppercase shadow-lg">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span>Spins: <strong id="free-spins-count" class="font-mono tabular-nums">10</strong></span>
+          </div>
+          <div id="expanding-hud" class="hidden items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-lg casino-plaque border border-primary/60">
+            <img id="expanding-hud-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAUH0k0dMslppr3pkDi8KNx4suvncJxJb-nVdA5K9LjjB1_tvtMxTbl4jBNqffsrj-FEQ2gGAivD6H16Mmbu_Vxsk1g5QeUx_dM9I8QhGkjeRzVoCGqU3Ttt_iWd4_Ow8n-eeK-uEgRX-_3FwbcZARuXa8DzyVBsoIwiycpU_dvmEhaDKTHBwpPosVOLgy-YYTiJFwXrOOg3QPhTAj-d5xO6N2z7wkZ2SxNUIK1JSpGyJKaGXVflxvL" alt="Expanding Symbol" class="w-7 h-7 object-contain">
+            <span class="font-label text-label-sm text-primary uppercase">Expanding</span>
+          </div>
+        </div>
+
+        <!-- Center: Custom Generated 3D Slot Logo -->
+        <div class="flex items-center justify-center py-gutter-xs">
+          <img id="game-logo-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCwUFSoJwp_HxAJvod6352eBKyMu7lIKq-R7U8bjBxFju2Z8361mAeMvLQF9nxN3yrbxhL9ScjC90MegiC01pPnaFFiqa0qFe_baAcU0jvmeh5rQQaTOBQFGrE93mncTjNmkxKllsLKSh3uLTo-MnGarBSvYmzYg3jqGsax3E-w4tupv-RPdz6KQQ-l9YKCH89O1dln-c5b18pihxz3YIamCLpBxse9ZTQD2bG44dqh7-FQyijuDv8" alt="Book of Caguljas" class="h-14 md:h-20 w-auto object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.9)]">
+        </div>
+
+        <!-- Right: Demo Triggers & Paytable -->
+        <div class="flex items-center justify-end gap-gutter-xs min-w-[200px]">
+          <button id="btn-demo-lies" type="button" class="casino-btn hidden sm:inline-flex items-center px-gutter-sm py-gutter-xs rounded border border-gold-rim/45 text-primary font-label text-label-sm hover:border-primary transition-colors">
+            3 Laži Demo
+          </button>
+          <button id="btn-demo-max" type="button" class="casino-btn hidden sm:inline-flex items-center px-gutter-sm py-gutter-xs rounded border border-gold-rim/45 text-primary font-label text-label-sm hover:border-primary transition-colors">
+            5 Zalizaka Demo
+          </button>
+          <button id="btn-paytable" type="button" aria-label="Paytable and Rules" class="casino-btn inline-flex items-center justify-center w-9 h-9 rounded border border-gold-rim/45 text-primary hover:border-primary transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Center 5x3 Slot Chamber -->
+      <main class="relative z-20 flex-1 flex flex-col items-center justify-center px-gutter-md py-gutter-xs">
+
+        <!-- Juicy Dopamine Status / Win Tier Banner -->
+        <div id="status-banner" class="mb-gutter-xs px-gutter-xl py-gutter-xs rounded-full casino-plaque border border-gold-rim/50 text-center shadow-xl">
+          <span id="status-text" data-design-text-token="label-lg" class="font-label text-label-lg text-primary uppercase tracking-wider">
+            Good Luck in the Temple of Caguljas
+          </span>
+        </div>
+
+        <!-- Ornate Golden Temple Reel Frame -->
+        <div id="reel-frame" class="temple-frame relative w-full max-w-[940px] rounded-lg p-gutter-sm md:p-gutter-md overflow-hidden">
+          <span class="absolute top-1 left-1 w-3 h-3 rounded-full bg-primary border border-on-primary z-30"></span>
+          <span class="absolute top-1 right-1 w-3 h-3 rounded-full bg-primary border border-on-primary z-30"></span>
+          <span class="absolute bottom-1 left-1 w-3 h-3 rounded-full bg-primary border border-on-primary z-30"></span>
+          <span class="absolute bottom-1 right-1 w-3 h-3 rounded-full bg-primary border border-on-primary z-30"></span>
+
+          <!-- Dynamic SVG Payline Overlay -->
+          <svg id="payline-svg" class="absolute inset-0 w-full h-full pointer-events-none z-30"></svg>
+
+          <!-- 5 Reel Columns -->
+          <div id="reels-row" class="relative flex items-stretch justify-between gap-0"></div>
+        </div>
+      </main>
+
+      <!-- Bottom Beveled Casino Control Deck -->
+      <footer class="relative z-20 bg-surface-container-lowest/95 backdrop-blur-md border-t-2 border-gold-rim/50 px-gutter-md md:px-gutter-xl py-gutter-sm">
+        <div class="max-w-[1160px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+
+          <!-- BALANCE & BET Plaques -->
+          <div class="flex items-center gap-gutter-md">
+            <div class="casino-plaque px-gutter-md py-gutter-xs rounded-lg border border-gold-rim/35 flex flex-col min-w-[130px]">
+              <span class="font-label text-label-sm text-secondary uppercase tracking-wider">Balance</span>
+              <span id="hud-balance" class="font-mono text-mono-lg text-on-surface tabular-nums">10,000.00</span>
+            </div>
+
+            <div class="casino-plaque flex items-center gap-gutter-xs rounded-lg border border-gold-rim/40 px-gutter-sm py-gutter-xs">
+              <button id="btn-bet-dec" type="button" aria-label="Decrease Bet" class="casino-btn w-8 h-8 rounded text-primary flex items-center justify-center border border-gold-rim/30 active:translate-y-0.5 transition-transform">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+              </button>
+              <div class="flex flex-col items-center min-w-20">
+                <span class="font-label text-label-sm text-secondary uppercase">Bet</span>
+                <span id="hud-bet" class="font-mono text-mono-md text-primary tabular-nums">50.00</span>
+              </div>
+              <button id="btn-bet-inc" type="button" aria-label="Increase Bet" class="casino-btn w-8 h-8 rounded text-primary flex items-center justify-center border border-gold-rim/30 active:translate-y-0.5 transition-transform">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TURBO, JUICY COIN SPIN BUTTON, AUTOPLAY -->
+          <div class="flex items-center gap-gutter-md">
+            <button id="btn-turbo" type="button" aria-pressed="false" class="casino-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-gold-rim/40 text-on-surface-variant hover:border-primary hover:text-primary active:translate-y-0.5 transition-all">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+              <span class="font-label text-label-lg uppercase">Turbo</span>
+            </button>
+
+            <div class="relative flex items-center justify-center">
+              <div class="spin-ring-orbit absolute -inset-1.5 rounded-full border border-dashed border-primary/55 pointer-events-none"></div>
+              <button id="btn-spin" type="button" aria-label="Spin Reels" class="spin-coin-btn group relative w-20 h-20 md:w-24 md:h-24 rounded-full text-on-primary border-2 border-primary flex flex-col items-center justify-center hover:scale-105 active:scale-95 active:translate-y-1 transition-transform duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span class="material-symbols-outlined text-headline-lg transition-transform duration-300 group-hover:rotate-180" aria-hidden="true">autorenew</span>
+                <span class="font-label text-label-sm uppercase tracking-wider font-bold">Spin</span>
+              </button>
+            </div>
+
+            <button id="btn-autoplay" type="button" aria-pressed="false" class="casino-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-gold-rim/40 text-on-surface-variant hover:border-primary hover:text-primary active:translate-y-0.5 transition-all">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+              <span class="font-label text-label-lg uppercase">Auto</span>
+            </button>
+          </div>
+
+          <!-- WIN Plaque & SOUND -->
+          <div class="flex items-center gap-gutter-md">
+            <div class="casino-plaque px-gutter-md py-gutter-xs rounded-lg border border-gold-rim/35 flex flex-col items-end min-w-[130px]">
+              <span class="font-label text-label-sm text-secondary uppercase tracking-wider">Win</span>
+              <span id="hud-win" class="font-mono text-mono-lg text-win-emerald tabular-nums">0.00</span>
+            </div>
+
+            <button id="btn-sound" type="button" aria-label="Toggle Sound" aria-pressed="true" class="casino-btn inline-flex items-center justify-center w-11 h-11 rounded-full border border-gold-rim/45 text-primary hover:border-primary active:translate-y-0.5 transition-all">
+              <span id="icon-sound" class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_up</span>
+            </button>
+          </div>
+
+        </div>
+      </footer>
+
+    </div>
+
+    <!-- =========================================================
+         BONUS EXPANDING SYMBOL PICKER MODAL (Book of The Fallen / Ra)
+         ========================================================= -->
+    <div id="picker-overlay" class="hidden fixed inset-0 z-50 bg-background/90 backdrop-blur-md flex flex-col items-center justify-center p-gutter-lg text-center">
+      <div class="max-w-3xl w-full p-gutter-xl rounded-xl casino-plaque border-2 border-primary shadow-2xl flex flex-col items-center gap-gutter-md">
+        <span class="font-label text-label-lg text-secondary uppercase tracking-widest">3 LAŽI! — 10 Free Spins Awarded</span>
+        <h2 class="font-display text-headline-lg text-primary">Choose Your Expanding Symbol</h2>
+        <p class="font-body text-body-md text-on-surface-variant max-w-lg">
+          Select which symbol will stretch and expand across entire reels whenever it lands during your Book of Laguljas Free Spins!
+        </p>
+        <div id="picker-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-gutter-sm w-full mt-gutter-xs">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         DEDICATED 5 ZALIZAKA — MAX WIN CELEBRATION SCREEN
+         ========================================================= -->
+    <div id="maxwin-overlay" class="hidden fixed inset-0 z-50 bg-background/90 backdrop-blur-md flex flex-col items-center justify-center p-gutter-xl text-center">
+      <div id="energy-wave-ring" class="hidden absolute w-72 h-72 rounded-full border-4 border-primary pointer-events-none"></div>
+      <div class="relative max-w-xl w-full p-gutter-xl rounded-xl casino-plaque border-2 border-primary shadow-2xl flex flex-col items-center gap-gutter-md win-banner-pop">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXQpo4Z5spMSMjqkc3_srk8uRAMUY2uKr1EuAzLOoTX2tL0Jnze6ZNLZ9gAu544uO_jPD6BzREQn-JnibMB_xqwxYj7k_fEvHBpj_VAkGX3BH9c0F4GOv25kVqHCLzxzkZYGDDnKDN8KnflkXZpS7CDqUOHEHH7jhb89artdl0UkSeMNf2IrSW7-JJ7yr9WipN698RdIgz5NJaxE5d1dv3R_wggQ5482AnpIcWHdT38aw" alt="Zalizak" class="w-24 h-24 object-contain drop-shadow-2xl">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUH0k0dMslppr3pkDi8KNx4suvncJxJb-nVdA5K9LjjB1_tvtMxTbl4jBNqffsrj-FEQ2gGAivD6H16Mmbu_Vxsk1g5QeUx_dM9I8QhGkjeRzVoCGqU3Ttt_iWd4_Ow8n-eeK-uEgRX-_3FwbcZARuXa8DzyVBsoIwiycpU_dvmEhaDKTHBwpPosVOLgy-YYTiJFwXrOOg3QPhTAj-d5xO6N2z7wkZ2SxNUIK1JSpGyJKaGXVflxvL" alt="Caguljas" class="w-24 h-24 object-contain drop-shadow-2xl rounded-lg">
+        </div>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg uppercase tracking-widest font-bold">
+          5 ZALIZAKA! • 5,000×
+        </span>
+        <h2 class="font-display text-display-lg-mobile md:text-display-lg text-primary drop-shadow-lg">MAX WIN CELEBRATION</h2>
+        <p class="font-body text-body-lg text-on-surface">
+          Five legendary receding hairlines aligned! The temple showers you in eternal gold.
+        </p>
+        <div class="flex flex-col items-center gap-gutter-xs py-gutter-sm">
+          <span class="font-label text-label-sm text-secondary uppercase tracking-widest">Total Jackpot Payout</span>
+          <span id="maxwin-amount" class="font-mono text-display-lg text-win-emerald tabular-nums">0.00</span>
+        </div>
+        <button id="btn-maxwin-collect" type="button" class="px-gutter-xl py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-primary-container active:scale-95 transition-transform shadow-xl">
+          Collect Win
+        </button>
+      </div>
+    </div>
+
+    <!-- Paytable & Rules Dialog -->
+    <dialog id="paytable-dialog" class="bg-surface-container text-on-surface rounded-xl border border-gold-rim/60 shadow-2xl p-0 w-full max-w-3xl backdrop:bg-background/80 backdrop:backdrop-blur-md">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md bg-surface-container-low border-b border-outline-variant">
+        <h2 class="font-headline text-headline-md text-primary">Book of Caguljas — Paytable &amp; Features</h2>
+        <button id="btn-close-paytable" type="button" aria-label="Close Paytable" class="w-9 h-9 rounded bg-surface-container text-on-surface hover:text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="p-gutter-lg flex flex-col gap-gutter-md max-h-[768px] overflow-y-auto" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+        <div id="paytable-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm"></div>
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <span class="font-body text-body-md text-on-surface-variant">Virtual Credits Only • Simulated RNG</span>
+          <button id="btn-reset-credits" type="button" class="px-gutter-md py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-primary font-label text-label-sm hover:border-primary">Reset 10,000 Credits</button>
+        </div>
+      </div>
+    </dialog>
+
+  </div>
+
+  <script data-stitch-original-script="2d4eb062988c7f52===../../images/ui/logo-caguljas.png|||bc94dfc037d003d8===../../images/ui/logo-laguljas.png|||1cd638b925da51a8===../../images/backgrounds/egypt_main.jpg|||ee73e56c4d40cbae===../../images/backgrounds/egypt_bonus.jpg|||cb4792c4645c2fc3===../../images/symbols/caguljas-wild.png|||4182d74e8f2d80a3===../../images/symbols/golden-book-scatter.png|||58c09d17cafff5f0===../../images/symbols/zalizak.png|||f300cd5c028b62f2===../../images/symbols/pharaoh-crown.png|||32774ff8c5b9e718===../../images/symbols/scarab.png|||fbc6613f0e482dc5===../../images/symbols/ankh.png|||b59e240b81aa9637===../../images/symbols/amulet.png|||7e512ce886cad8db===../../images/symbols/golden-comb.png|||bf4d990be196712e===../../images/symbols/low-a.png|||3577b3cf386ec65d===../../images/symbols/low-k.png|||e1af87eeb69475c9===../../images/symbols/low-q.png">
+    (() => {
+      // =========================================================
+      // 1. CENTRALIZED ASSET MANIFEST
+      // =========================================================
+      const ASSET_MANIFEST = {
+        logos: {
+          normal: 'https://lh3.googleusercontent.com/aida/ALJJyrCwUFSoJwp_HxAJvod6352eBKyMu7lIKq-R7U8bjBxFju2Z8361mAeMvLQF9nxN3yrbxhL9ScjC90MegiC01pPnaFFiqa0qFe_baAcU0jvmeh5rQQaTOBQFGrE93mncTjNmkxKllsLKSh3uLTo-MnGarBSvYmzYg3jqGsax3E-w4tupv-RPdz6KQQ-l9YKCH89O1dln-c5b18pihxz3YIamCLpBxse9ZTQD2bG44dqh7-FQyijuDv8',
+          bonus: 'https://lh3.googleusercontent.com/aida/ALJJyrA2ufer__JXhIIiqXCwzLTWIZpJx3fdYb_z1n_4LYgR4oxL5iGvjm3lHRBcqnLRQx2dKIbhErE8JnX6Ug2V1ZVNTCmMeE3CO6KlLA99snU1jgs8cUjJjJI7PJJzJpJodawyYYWqpcWbzLGTSuyMoT3fZ0CID-ObScmDKDPCgc6Tdy0Ii5G9zv-O_xOd0HKlQ1GOP9gqUjrJMxrrFW0jdXI2wvNeiN59cYIFacbOWzNqPYctvom56NI'
+        },
+        backgrounds: {
+          main: 'https://lh3.googleusercontent.com/aida/ALJJyrCkUsxwSlvDo08pcU-h3DCu-kxv45dc0ukR2yfBffDiwCUSv2TF8H1QTi8vfsTck3rdSyfHYTJ1829dNZJsSSGiTzAvu92MbuSl6Ay7DNfn0h8Aq15x9RQzQDJKJMLbFEqifTY2iU3ujOH4qDtXw-n1wGslFDzUSBRBTQ7AZsnEu7Rk1I5VHDLlAXS69OTsJ0ZfJre8eyG5JmybXcOtHbsJKgWMEaPXUpE7xlDCIzqGLlN5og4',
+          bonus: 'https://lh3.googleusercontent.com/aida/ALJJyrBiQsL7bofpkbJsgLzKnyWInt-6Udto22iZOraxv4lAJwjUvK0WaAu74OxJ72czlGAToMq-Z6VruJVKtpdKvgrqhGIIhIuF5HXRbP5k2AhywYmWcSCP35UVIeFNEfIjbPVo3ZpkIoLyVKMPXfM4VxIwQibK7jrHOckHCXBB_-AEoymUJJv7jDqGD4y-vqq5IJOEgGEkW5pEPIw9pqxRMwyUBK9RmCiLyofrckRSRvSTGwAa4utG'
+        },
+        symbols: {
+          wild: { id: 'wild', name: 'Caguljas Wild', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAUH0k0dMslppr3pkDi8KNx4suvncJxJb-nVdA5K9LjjB1_tvtMxTbl4jBNqffsrj-FEQ2gGAivD6H16Mmbu_Vxsk1g5QeUx_dM9I8QhGkjeRzVoCGqU3Ttt_iWd4_Ow8n-eeK-uEgRX-_3FwbcZARuXa8DzyVBsoIwiycpU_dvmEhaDKTHBwpPosVOLgy-YYTiJFwXrOOg3QPhTAj-d5xO6N2z7wkZ2SxNUIK1JSpGyJKaGXVflxvL', mult: [0, 0, 25, 100, 500], isWild: true, minExpand: 2 },
+          scatter: { id: 'scatter', name: 'Golden Book', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBuPERA-PYoNbSE3pw4TM2Jr0HYDi2O-ZGEePTeHldpCyR13uVxxm98em1j56gd-M9o5uXy4sWBjxem1_5myUW1c_djNqdxpzTHhDeWHPguZRbhYaDjIf8N95pgr0mQB9ZHw4PTx29JWttbwsGL0e3Qq53FEqc2hd5EI-rLMSZllSedzepD5yyNVham3vAlU2vH8qBvu0K7LlTOw8cyujFzXSNAIESInE-b5DhQKFbzV2T6RYk63B1SyJ3vv9w', mult: [0, 0, 15, 60, 250], isScatter: true },
+          zalizak: { id: 'zalizak', name: 'Zalizak', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCXQpo4Z5spMSMjqkc3_srk8uRAMUY2uKr1EuAzLOoTX2tL0Jnze6ZNLZ9gAu544uO_jPD6BzREQn-JnibMB_xqwxYj7k_fEvHBpj_VAkGX3BH9c0F4GOv25kVqHCLzxzkZYGDDnKDN8KnflkXZpS7CDqUOHEHH7jhb89artdl0UkSeMNf2IrSW7-JJ7yr9WipN698RdIgz5NJaxE5d1dv3R_wggQ5482AnpIcWHdT38aw', mult: [0, 0, 20, 80, 5000], minExpand: 2 },
+          pharaoh: { id: 'pharaoh', name: 'Pharaoh Crown', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA557lwpqvaBNG8Oxa2IGZgwegqhPN2a4ZbWc9Aa86jf50doIGNxFuf3rcz5vlTV_M4WL87tT0wJKa7BfFMzURnq73bPEkWKYz55YuZPgZhk0fHiYloWC-53jiKTvAwkUFY9Q3DCla7Ohqe7-s8VqsPrw8V3EclPvGM87LN0kOIvsztZJ_AKg0t7P847g9N0fNFgzmABZZmn75YKXxRA7qxRGVdf6GO09Pby7IG7AgjEL5sRJFJqss', mult: [0, 0, 15, 50, 220], minExpand: 2 },
+          scarab: { id: 'scarab', name: 'Golden Scarab', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC12xS90gIcO8jVj57rB49q0fHD1OqNUSR6UT8a3lphbAVSEbGos99M-DNcyqHnfcpSXPdZ8HU5HN1GVPB1sFoU74L0dpaPNlV8t0IBQJ1eluzZz16reQvdu0F3k6NZQnl67krjqJxc4kRVuhEdyaq8FXwB15rDKor9z1VKqlnwyYI-olDUpXibY9qS-esyLDsXA_2twL9awJJ5u-UBJH4ErfS08X25mCrFUigLn5g3', mult: [0, 0, 12, 40, 180], minExpand: 2 },
+          ankh: { id: 'ankh', name: 'Golden Ankh', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC841d2bm0sHl64rKQ2WgWv0SZ8rl6S7KfWIqcAR58gt8wN9K2qWi_1uXYZOaj-agSD0uAyFzlxRRc-9o3f9yK-i_Xn8uAOzIvLR0J7aZZJu3-ulsaQ-nsD0wys7IbIfCK_q8wBtHOB4ZjU1Z0qRY22fg6NmL-iUNimyMDhvqEOwseEAQsKECO7GMMl0SYkN34AmNl_IjM3xl94DTHN0ePRkWr8aKA2ka0xUUxGui8', mult: [0, 0, 10, 35, 140], minExpand: 3 },
+          amulet: { id: 'amulet', name: 'Ancient Amulet', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD9HBLTMETQ3Sv22i2CyzFHkMr1utghkFzoy5OGkmECnRIueYWKHLW2l5e1xH5rUDHJM6jJCWAVTBBBcBtuWO9m5JACLS6UySU0FTmJgM0jVnviWSbKLtXH8IRUaA-lBbWIP4dR-1efsonc-b6fEt-T8CSVteQ424t7jSRHBPlTw_IufIXInA-l89jvf-jCKXdMPquJh9dM_59iOUAPkZsMFV2C-mnJxDzBLtLgETBbhg', mult: [0, 0, 8, 25, 110], minExpand: 3 },
+          comb: { id: 'comb', name: 'Golden Comb', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBU7SLnQ0wJdYT8-wVLBNhusM3rcom-QP4uFksH0F0Nr8MeqzeKrFrEmyubkbjQObi057mT_3nfqxT36tatwj1UNyTfsWzh7OV5jwZRRDD4vnRCPUz48lUoV-SKYF0GdbIOO8tiLTNpaHrjF8v8ci-J6ZT8H6NT7PeiWa9VAUXY9Z0IxDSS17OBb-_0QixQ9tznO_A0C1LZtfEGf9JBhUNSMJgm_gHmTkts2IMiK_0m10adr6VO', mult: [0, 0, 8, 25, 100], minExpand: 3 },
+          low_a: { id: 'low_a', name: 'Royal Ace', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBcfZMephH2uoNp5qaAyVC8xr8g7j_RoFjohOiRahl8fEwyakjc-jHzvpq2npPBBckY-ws9ISBhcnmNYYoBqYXcw-K-4AOOUnpq9fR1SOOBFn4OymPdV3Y6AEW-97zIa_KCg0bf6tRvlYGSF84ttHRD3olrH56f9-01UrwKfSM1EemdjnmwuiddS4HQ13Oq5NBpamEwjpyrgLqGl8W1fJW3772cNvBjAaIN3TjA97SF', mult: [0, 0, 5, 15, 60], minExpand: 3 },
+          low_k: { id: 'low_k', name: 'Emerald King', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCIQ7uj9FkxHFiO-pYXIctTqnZ1J5-BxGsm0UvZXAcLTXSAhhvOWZbhhUXRlIBVnq-DzHPJ1kzqMy942R5NlOT24_HVq_T5vY7OVpkMs3Bn7wta7NfNnK0Nu8WlTdr1s3Q3dBiMrFumoQruAqHRIImlS7lHV8ouhe5-yRWe7UhD5cjUmHS_rgSaltjEQ54qyVJr3myQHmcpANKoLgM-eVlNNbbkXiJvmYLFjH38GNfp', mult: [0, 0, 4, 12, 50], minExpand: 3 },
+          low_q: { id: 'low_q', name: 'Ruby Queen', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDlf6e1iM6KEp3PUyyF1xWNzU0aDH5vIF3jGiZiu8u1_nDe2hFe2D0MyPUuAEram1oRjdpg0aUB5e3AtWPLPQVgcAzZzHpjX0OQrDfg7B4T0jK5bp5n8YomZsix4m2M9t0iBWAByUEevvVD0rXhOShLDdK26MYkqZYl1f0XogIg_ThRNzJtaDhlB-YP_AN6cW6RDD2D7Y7eU2V8Vqpq28zMwi67qkzuKxU-atbKzL8', mult: [0, 0, 3, 10, 40], minExpand: 3 }
+        }
+      };
+
+      const SYMBOL_POOL = [
+        'low_q', 'low_q', 'low_q',
+        'low_k', 'low_k', 'low_k',
+        'low_a', 'low_a', 'low_a',
+        'comb', 'comb',
+        'amulet', 'amulet',
+        'ankh', 'ankh',
+        'scarab',
+        'pharaoh',
+        'zalizak',
+        'scatter',
+        'wild'
+      ];
+
+      const PAYLINES = [
+        [1, 1, 1, 1, 1],
+        [0, 0, 0, 0, 0],
+        [2, 2, 2, 2, 2],
+        [0, 1, 2, 1, 0],
+        [2, 1, 0, 1, 2],
+        [0, 0, 1, 2, 2],
+        [2, 2, 1, 0, 0],
+        [1, 0, 1, 2, 1],
+        [1, 2, 1, 0, 1]
+      ];
+      const PAYLINE_COLORS = ['#F2CA50', '#22C55E', '#38BDF8', '#F472B6', '#A78BFA', '#FB923C', '#FACC15', '#34D399', '#60A5FA'];
+
+      // =========================================================
+      // 2. WEB AUDIO ENGINE
+      // =========================================================
+      class SoundEngine {
+        constructor() { this.ctx = null; this.enabled = true; }
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        }
+        tone(freq, dur, type = 'sine', vol = 0.11, delay = 0) {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx) return;
+          const t = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(vol, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur);
+        }
+        click() { this.tone(660, 0.05, 'triangle', 0.08); }
+        spinStart() { this.tone(190, 0.12, 'sawtooth', 0.08); this.tone(310, 0.16, 'triangle', 0.09, 0.05); }
+        reelStop(col) { this.tone(110 + col * 16, 0.12, 'triangle', 0.16); }
+        bookLand(count) { this.tone(440 + count * 110, 0.35, 'sine', 0.14); this.tone(880 + count * 110, 0.4, 'triangle', 0.09, 0.05); }
+        expandStretch() { [330, 440, 554.37, 659.25].forEach((f, i) => this.tone(f, 0.3, 'sawtooth', 0.08, i * 0.05)); }
+        lineWin() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 0.24, 'triangle', 0.12, i * 0.06)); }
+        bonusIntro() { [293.66, 369.99, 440, 587.33, 739.99, 880].forEach((f, i) => this.tone(f, 0.42, 'sawtooth', 0.09, i * 0.08)); }
+        maxWin() { [261.63, 329.63, 392, 523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((f, i) => this.tone(f, 0.55, 'triangle', 0.14, i * 0.07)); }
+      }
+      const sound = new SoundEngine();
+
+      // =========================================================
+      // 3. STATE & STORAGE
+      // =========================================================
+      const BET_STEPS = [10, 20, 50, 100, 200, 500];
+      const STORAGE_KEY = 'caguljas_gold_state_v1';
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { balance: 10000, betIndex: 2, sound: true };
+      }
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            balance: state.balance,
+            betIndex: state.betIndex,
+            sound: sound.enabled
+          }));
+        } catch (e) {}
+      }
+
+      const saved = loadState();
+      const state = {
+        balance: typeof saved.balance === 'number' ? saved.balance : 10000,
+        betIndex: typeof saved.betIndex === 'number' ? saved.betIndex : 2,
+        win: 0,
+        spinning: false,
+        turbo: false,
+        autoplay: false,
+        freeSpins: 0,
+        expandingSymbol: null,
+        isLaguljasMode: false,
+        grid: Array.from({ length: 5 }, () => ['wild', 'scatter', 'zalizak'])
+      };
+      sound.enabled = saved.sound !== false;
+
+      // =========================================================
+      // 4. DOM REFERENCES
+      // =========================================================
+      const reelsRow = document.getElementById('reels-row');
+      const paylineSvg = document.getElementById('payline-svg');
+      const reelFrame = document.getElementById('reel-frame');
+      const cameraStage = document.getElementById('camera-stage');
+      const hudBalance = document.getElementById('hud-balance');
+      const hudBet = document.getElementById('hud-bet');
+      const hudWin = document.getElementById('hud-win');
+      const statusText = document.getElementById('status-text');
+      const gameLogoImg = document.getElementById('game-logo-img');
+      const bgNormal = document.getElementById('bg-normal');
+      const bgBonus = document.getElementById('bg-bonus');
+      const freeSpinsHud = document.getElementById('free-spins-hud');
+      const freeSpinsCount = document.getElementById('free-spins-count');
+      const expandingHud = document.getElementById('expanding-hud');
+      const expandingHudImg = document.getElementById('expanding-hud-img');
+      const pickerOverlay = document.getElementById('picker-overlay');
+      const pickerGrid = document.getElementById('picker-grid');
+      const maxwinOverlay = document.getElementById('maxwin-overlay');
+      const maxwinAmount = document.getElementById('maxwin-amount');
+      const energyWaveRing = document.getElementById('energy-wave-ring');
+      const slotRoot = document.getElementById('slot-root');
+
+      const reels = [];
+      let lineCycleTimer = null;
+
+      function randomSymbol(excludeScatter = false) {
+        let s;
+        do {
+          s = SYMBOL_POOL[Math.floor(Math.random() * SYMBOL_POOL.length)];
+        } while (excludeScatter && s === 'scatter');
+        return s;
+      }
+
+      function generateTargetGrid(forcedOutcome = null) {
+        // Enforce MAX 1 Golden Book ('scatter') per column!
+        const grid = [];
+        for (let c = 0; c < 5; c++) {
+          let hasBook = false;
+          const col = [];
+          for (let r = 0; r < 3; r++) {
+            const sym = randomSymbol(hasBook);
+            if (sym === 'scatter') hasBook = true;
+            col.push(sym);
+          }
+          grid.push(col);
+        }
+        if (forcedOutcome === '3_LIES') {
+          grid[0] = ['low_a', 'scatter', 'ankh'];
+          grid[2] = ['scatter', 'pharaoh', 'low_k'];
+          grid[4] = ['scarab', 'low_q', 'scatter'];
+        } else if (forcedOutcome === '5_ZALIZAKA') {
+          for (let c = 0; c < 5; c++) grid[c][1] = 'zalizak';
+        }
+        return grid;
+      }
+
+      function createSymbolNode(symId, col, row) {
+        const sym = ASSET_MANIFEST.symbols[symId];
+        const cell = document.createElement('div');
+        cell.className = 'symbol-cell relative w-full aspect-square flex items-center justify-center p-gutter-xs transition-all duration-300';
+        if (col !== undefined) {
+          cell.dataset.col = col;
+          cell.dataset.row = row;
+          cell.dataset.sym = symId;
+        }
+        const img = document.createElement('img');
+        img.src = sym.img;
+        img.alt = sym.name;
+        img.className = 'w-full h-full object-contain select-none drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]';
+        img.draggable = false;
+        cell.appendChild(img);
+        return cell;
+      }
+
+      function buildReels() {
+        reelsRow.innerHTML = '';
+        reels.length = 0;
+        const initGrid = generateTargetGrid();
+        for (let c = 0; c < 5; c++) {
+          const viewport = document.createElement('div');
+          viewport.className = 'relative flex-1 overflow-hidden transition-shadow duration-300';
+          const strip = document.createElement('div');
+          strip.className = 'flex flex-col will-change-transform';
+
+          for (let r = 0; r < 3; r++) {
+            state.grid[c][r] = initGrid[c][r];
+            strip.appendChild(createSymbolNode(initGrid[c][r], c, r));
+          }
+          viewport.appendChild(strip);
+          reelsRow.appendChild(viewport);
+          reels.push({ viewport, strip });
+
+          if (c < 4) {
+            const div = document.createElement('div');
+            div.className = 'reel-divider shrink-0 my-gutter-xs';
+            reelsRow.appendChild(div);
+          }
+        }
+      }
+
+      function formatCredits(n) {
+        return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function animateCounter(el, from, to, duration = 650) {
+        const start = performance.now();
+        function frame(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = formatCredits(from + (to - from) * eased);
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      function updateHUD() {
+        hudBalance.textContent = formatCredits(state.balance);
+        hudBet.textContent = formatCredits(BET_STEPS[state.betIndex]);
+        hudWin.textContent = formatCredits(state.win);
+        if (state.freeSpins > 0) {
+          freeSpinsHud.classList.remove('hidden');
+          freeSpinsHud.classList.add('inline-flex');
+          freeSpinsCount.textContent = state.freeSpins;
+          if (state.expandingSymbol) {
+            expandingHud.classList.remove('hidden');
+            expandingHud.classList.add('inline-flex');
+            expandingHudImg.src = ASSET_MANIFEST.symbols[state.expandingSymbol].img;
+          }
+        } else {
+          freeSpinsHud.classList.add('hidden');
+          freeSpinsHud.classList.remove('inline-flex');
+          expandingHud.classList.add('hidden');
+          expandingHud.classList.remove('inline-flex');
+        }
+        document.getElementById('icon-sound').textContent = sound.enabled ? 'volume_up' : 'volume_off';
+      }
+
+      // =========================================================
+      // 5. PARTICLE ENGINE
+      // =========================================================
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      const particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      for (let i = 0; i < 48; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -0.2 - Math.random() * 0.45,
+          r: 1 + Math.random() * 2.2,
+          a: 0.2 + Math.random() * 0.5,
+          burst: false
+        });
+      }
+
+      function spawnBurst(count = 70, cx = canvas.width / 2, cy = canvas.height / 2) {
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 2.5 + Math.random() * 7.5;
+          particles.push({
+            x: cx, y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 2.2,
+            r: 2 + Math.random() * 3.5,
+            a: 1,
+            burst: true
+          });
+        }
+      }
+
+      function tickParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.burst) {
+            p.vy += 0.14;
+            p.a -= 0.013;
+            if (p.a <= 0) { particles.splice(i, 1); continue; }
+          } else {
+            if (p.y < -10) p.y = canvas.height + 10;
+            if (p.x < -10) p.x = canvas.width + 10;
+            if (p.x > canvas.width + 10) p.x = -10;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(242, 202, 80, ${p.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tickParticles);
+      }
+      tickParticles();
+
+      // =========================================================
+      // 6. 60 FPS REEL SPIN ENGINE
+      // =========================================================
+      function spinSingleReel(colIdx, targetColSymbols, durationMs, hasSuspense) {
+        return new Promise(resolve => {
+          const { viewport, strip } = reels[colIdx];
+          const cellH = viewport.clientHeight / 3 || 140;
+          viewport.style.height = `${cellH * 3}px`;
+
+          if (hasSuspense) {
+            viewport.classList.add('anticipation-glow');
+            cameraStage.style.transform = 'scale(1.03)';
+          }
+
+          const fillerCount = state.turbo ? 10 : 18;
+          strip.innerHTML = '';
+          for (let r = 0; r < 3; r++) strip.appendChild(createSymbolNode(targetColSymbols[r], colIdx, r));
+          for (let i = 0; i < fillerCount; i++) strip.appendChild(createSymbolNode(randomSymbol(true)));
+
+          const totalDistance = fillerCount * cellH;
+          const startTime = performance.now();
+
+          function frame(now) {
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / durationMs);
+            let progress;
+            if (t < 0.88) {
+              const u = t / 0.88;
+              progress = 1 - Math.pow(1 - u, 3);
+            } else {
+              const b = (t - 0.88) / 0.12;
+              progress = 1 + Math.sin(b * Math.PI) * 0.018;
+            }
+
+            strip.style.transform = `translate3d(0, ${-totalDistance * (1 - progress)}px, 0)`;
+            strip.style.filter = t < 0.78 ? 'blur(1.5px)' : 'none';
+
+            if (t < 1) {
+              requestAnimationFrame(frame);
+            } else {
+              strip.style.transform = 'translate3d(0, 0, 0)';
+              strip.style.filter = 'none';
+              viewport.classList.remove('anticipation-glow');
+              while (strip.children.length > 3) strip.removeChild(strip.lastChild);
+              sound.reelStop(colIdx);
+
+              let bookHere = false;
+              for (let r = 0; r < 3; r++) {
+                state.grid[colIdx][r] = targetColSymbols[r];
+                if (targetColSymbols[r] === 'scatter') {
+                  bookHere = true;
+                  const cell = strip.children[r];
+                  cell.classList.add('symbol-book-land');
+                  const rect = cell.getBoundingClientRect();
+                  spawnBurst(26, rect.left + rect.width / 2, rect.top + rect.height / 2);
+                }
+              }
+              if (bookHere) sound.bookLand(colIdx + 1);
+              resolve();
+            }
+          }
+          requestAnimationFrame(frame);
+        });
+      }
+
+      async function spinReels(forcedOutcome = null) {
+        if (state.spinning) return;
+        if (lineCycleTimer) { clearInterval(lineCycleTimer); lineCycleTimer = null; }
+        paylineSvg.innerHTML = '';
+        document.querySelectorAll('.symbol-cell').forEach(el => {
+          el.classList.remove('symbol-win-active', 'symbol-book-land', 'reel-expand-stretch', 'opacity-35');
+        });
+
+        const bet = BET_STEPS[state.betIndex];
+        const wasFreeSpin = state.freeSpins > 0;
+        if (!wasFreeSpin) {
+          if (state.balance < bet) {
+            statusText.textContent = 'Insufficient Credits — Reset in Paytable';
+            state.autoplay = false;
+            updateAutoplayBtn();
+            return;
+          }
+          state.balance -= bet;
+        } else {
+          state.freeSpins--;
+        }
+
+        state.spinning = true;
+        state.win = 0;
+        updateHUD();
+        saveState();
+        sound.spinStart();
+        statusText.textContent = wasFreeSpin ? 'Book of Laguljas Free Spins!' : 'Reels Spinning...';
+
+        const targetGrid = generateTargetGrid(forcedOutcome);
+        const baseDur = state.turbo ? 420 : 840;
+        const stepDur = state.turbo ? 140 : 280;
+        let booksSoFar = 0;
+
+        for (let c = 0; c < 5; c++) {
+          const suspense = !state.turbo && booksSoFar >= 2;
+          const dur = baseDur + c * stepDur + (suspense ? 650 : 0);
+          const p = spinSingleReel(c, targetGrid[c], dur, suspense);
+          if (targetGrid[c].includes('scatter')) booksSoFar++;
+          if (c === 4) await p;
+        }
+
+        cameraStage.style.transform = 'scale(1)';
+        await evaluateSpin(bet, wasFreeSpin);
+      }
+
+      // =========================================================
+      // 7. PAYLINES, EXPANDING BONUS SYMBOLS & EVALUATION
+      // =========================================================
+      function drawPayline(lineIdx, matchCount) {
+        const line = PAYLINES[lineIdx];
+        const frameRect = reelFrame.getBoundingClientRect();
+        const points = [];
+        for (let c = 0; c < matchCount; c++) {
+          const cell = reelsRow.querySelector(`[data-col="${c}"][data-row="${line[c]}"]`);
+          if (cell) {
+            const r = cell.getBoundingClientRect();
+            points.push(`${r.left - frameRect.left + r.width / 2},${r.top - frameRect.top + r.height / 2}`);
+          }
+        }
+        paylineSvg.innerHTML = '';
+        if (points.length < 2) return;
+
+        const color = PAYLINE_COLORS[lineIdx % PAYLINE_COLORS.length];
+        const glow = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        glow.setAttribute('points', points.join(' '));
+        glow.setAttribute('fill', 'none');
+        glow.setAttribute('stroke', color);
+        glow.setAttribute('stroke-width', '12');
+        glow.setAttribute('stroke-opacity', '0.35');
+        glow.setAttribute('stroke-linecap', 'round');
+        glow.setAttribute('stroke-linejoin', 'round');
+
+        const lineEl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        lineEl.setAttribute('points', points.join(' '));
+        lineEl.setAttribute('fill', 'none');
+        lineEl.setAttribute('stroke', color);
+        lineEl.setAttribute('stroke-width', '5');
+        lineEl.setAttribute('stroke-linecap', 'round');
+        lineEl.setAttribute('stroke-linejoin', 'round');
+        lineEl.style.strokeDasharray = 1200;
+        lineEl.style.strokeDashoffset = 1200;
+        lineEl.style.transition = 'stroke-dashoffset 450ms ease-out';
+
+        paylineSvg.appendChild(glow);
+        paylineSvg.appendChild(lineEl);
+        requestAnimationFrame(() => { lineEl.style.strokeDashoffset = '0'; });
+      }
+
+      async function triggerExpandingFeature(bet, symId) {
+        const symInfo = ASSET_MANIFEST.symbols[symId];
+        const matchingCols = [];
+        for (let c = 0; c < 5; c++) {
+          if (state.grid[c].includes(symId)) matchingCols.push(c);
+        }
+        const needed = symInfo.minExpand || 3;
+        if (matchingCols.length < needed) return 0;
+
+        sound.expandStretch();
+        statusText.textContent = `${symInfo.name} Expanding Across ${matchingCols.length} Reels!`;
+
+        // Stretch and fill all 3 rows of each matching reel
+        matchingCols.forEach(c => {
+          const { strip } = reels[c];
+          strip.innerHTML = '';
+          for (let r = 0; r < 3; r++) {
+            const node = createSymbolNode(symId, c, r);
+            node.classList.add('reel-expand-stretch', 'symbol-win-active');
+            strip.appendChild(node);
+          }
+          const rect = reels[c].viewport.getBoundingClientRect();
+          spawnBurst(35, rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+
+        await new Promise(res => setTimeout(res, 750));
+        const mult = symInfo.mult[matchingCols.length - 1] || 15;
+        return (bet / 10) * mult * 9; // Pays across all 9 paylines!
+      }
+
+      async function evaluateSpin(bet, wasFreeSpin) {
+        let totalWin = 0;
+        let scatterCount = 0;
+        let zalizakFive = false;
+        const winningLines = [];
+
+        for (let c = 0; c < 5; c++) {
+          for (let r = 0; r < 3; r++) {
+            if (state.grid[c][r] === 'scatter') scatterCount++;
+          }
+        }
+
+        PAYLINES.forEach((line, lineIdx) => {
+          let firstSym = state.grid[0][line[0]];
+          if (firstSym === 'wild') {
+            for (let c = 1; c < 5; c++) {
+              if (state.grid[c][line[c]] !== 'wild') { firstSym = state.grid[c][line[c]]; break; }
+            }
+          }
+          let matchCount = 0;
+          for (let c = 0; c < 5; c++) {
+            const s = state.grid[c][line[c]];
+            if (s === firstSym || s === 'wild') matchCount++;
+            else break;
+          }
+          if (matchCount >= 3) {
+            const mult = ASSET_MANIFEST.symbols[firstSym].mult[matchCount - 1] || 0;
+            if (mult > 0) {
+              totalWin += (bet / 10) * mult;
+              winningLines.push({ lineIdx, matchCount });
+              if (firstSym === 'zalizak' && matchCount === 5) zalizakFive = true;
+            }
+          }
+        });
+
+        // Expanding Symbol Mechanic during Free Spins!
+        if (wasFreeSpin && state.expandingSymbol) {
+          const expandWin = await triggerExpandingFeature(bet, state.expandingSymbol);
+          totalWin += expandWin;
+        }
+
+        if (totalWin > 0) {
+          state.win = totalWin;
+          state.balance += totalWin;
+          saveState();
+          animateCounter(hudWin, 0, totalWin, 650);
+          hudBalance.textContent = formatCredits(state.balance);
+          sound.lineWin();
+
+          const ratio = totalWin / bet;
+          const tier = ratio >= 20 ? 'MEGA WIN!' : ratio >= 8 ? 'BIG WIN!' : 'NICE WIN!';
+          statusText.textContent = `${tier} +${formatCredits(totalWin)} Credits`;
+
+          if (winningLines.length > 0) {
+            let idx = 0;
+            const showLine = () => {
+              const wl = winningLines[idx];
+              document.querySelectorAll('.symbol-cell').forEach(el => {
+                el.classList.remove('symbol-win-active');
+                el.classList.add('opacity-35');
+              });
+              for (let c = 0; c < wl.matchCount; c++) {
+                const r = PAYLINES[wl.lineIdx][c];
+                const cell = reelsRow.querySelector(`[data-col="${c}"][data-row="${r}"]`);
+                if (cell) {
+                  cell.classList.remove('opacity-35');
+                  cell.classList.add('symbol-win-active');
+                }
+              }
+              drawPayline(wl.lineIdx, wl.matchCount);
+              idx = (idx + 1) % winningLines.length;
+            };
+            showLine();
+            if (winningLines.length > 1) lineCycleTimer = setInterval(showLine, 1400);
+          }
+        } else {
+          statusText.textContent = state.freeSpins > 0 ? `Free Spins Remaining: ${state.freeSpins}` : 'Press SPIN to enter the Temple';
+        }
+
+        updateHUD();
+        state.spinning = false;
+
+        if (zalizakFive) { triggerMaxWin(totalWin); return; }
+        if (scatterCount >= 3) { openExpandingPicker(); return; }
+        if (state.freeSpins === 0 && state.isLaguljasMode) {
+          state.expandingSymbol = null;
+          swapLogoAndTheme(false);
+          updateHUD();
+        }
+
+        if (state.autoplay && state.balance >= BET_STEPS[state.betIndex]) {
+          setTimeout(() => { if (state.autoplay && !state.spinning) spinReels(); }, state.turbo ? 420 : 1050);
+        }
+      }
+
+      // =========================================================
+      // 8. LOGO SWAP (CAGULJAS <-> LAGULJAS) & BONUS PICKER & MAX WIN
+      // =========================================================
+      function swapLogoAndTheme(toLaguljas) {
+        if (state.isLaguljasMode === toLaguljas) return;
+        state.isLaguljasMode = toLaguljas;
+        gameLogoImg.classList.remove('logo-swap');
+        void gameLogoImg.offsetWidth;
+        gameLogoImg.src = toLaguljas ? ASSET_MANIFEST.logos.bonus : ASSET_MANIFEST.logos.normal;
+        gameLogoImg.classList.add('logo-swap');
+
+        if (toLaguljas) {
+          bgNormal.classList.add('opacity-0');
+          bgBonus.classList.remove('opacity-0');
+        } else {
+          bgBonus.classList.add('opacity-0');
+          bgNormal.classList.remove('opacity-0');
+        }
+      }
+
+      function openExpandingPicker() {
+        sound.bonusIntro();
+        state.freeSpins += 10;
+        swapLogoAndTheme(true);
+        spawnBurst(100);
+
+        pickerGrid.innerHTML = '';
+        Object.values(ASSET_MANIFEST.symbols)
+          .filter(s => !s.isScatter)
+          .forEach(sym => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'casino-btn flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-lg border border-gold-rim/40 hover:border-primary hover:scale-105 transition-all';
+            btn.innerHTML = `
+              <img src="${sym.img}" alt="${sym.name}" class="w-14 h-14 object-contain" />
+              <span class="font-label text-label-sm text-primary">${sym.name}</span>
+              <span class="font-mono text-label-sm text-on-surface-variant">${sym.minExpand}+ Expand</span>
+            `;
+            btn.addEventListener('click', () => {
+              sound.click();
+              state.expandingSymbol = sym.id;
+              pickerOverlay.classList.add('hidden');
+              updateHUD();
+              statusText.textContent = `${sym.name} chosen! 10 Free Spins in Book of Laguljas!`;
+            });
+            pickerGrid.appendChild(btn);
+          });
+
+        pickerOverlay.classList.remove('hidden');
+        updateHUD();
+      }
+
+      function triggerMaxWin(amount) {
+        sound.maxWin();
+        slotRoot.classList.add('shake-active');
+        setTimeout(() => slotRoot.classList.remove('shake-active'), 1400);
+        animateCounter(maxwinAmount, 0, amount, 1600);
+        energyWaveRing.classList.remove('hidden', 'energy-wave');
+        void energyWaveRing.offsetWidth;
+        energyWaveRing.classList.add('energy-wave');
+        maxwinOverlay.classList.remove('hidden');
+        spawnBurst(200);
+      }
+
+      // =========================================================
+      // 9. PAYTABLE & CONTROLS
+      // =========================================================
+      function populatePaytable() {
+        const grid = document.getElementById('paytable-grid');
+        grid.innerHTML = '';
+        Object.values(ASSET_MANIFEST.symbols).forEach(sym => {
+          const item = document.createElement('div');
+          item.className = 'flex items-center gap-gutter-sm p-gutter-sm rounded-lg bg-surface-container-low border border-outline-variant';
+          item.innerHTML = `
+            <img src="${sym.img}" alt="${sym.name}" class="w-12 h-12 object-contain shrink-0" />
+            <div class="flex flex-col">
+              <span class="font-title text-label-lg text-primary">${sym.name}</span>
+              <span class="font-mono text-label-sm text-on-surface-variant">5× = ${sym.mult[4]}×</span>
+            </div>
+          `;
+          grid.appendChild(item);
+        });
+      }
+
+      document.getElementById('btn-spin').addEventListener('click', () => spinReels());
+      document.getElementById('btn-demo-lies').addEventListener('click', () => spinReels('3_LIES'));
+      document.getElementById('btn-demo-max').addEventListener('click', () => spinReels('5_ZALIZAKA'));
+
+      document.getElementById('btn-bet-inc').addEventListener('click', () => {
+        if (state.spinning) return;
+        sound.click();
+        state.betIndex = Math.min(BET_STEPS.length - 1, state.betIndex + 1);
+        updateHUD();
+        saveState();
+      });
+      document.getElementById('btn-bet-dec').addEventListener('click', () => {
+        if (state.spinning) return;
+        sound.click();
+        state.betIndex = Math.max(0, state.betIndex - 1);
+        updateHUD();
+        saveState();
+      });
+
+      document.getElementById('btn-turbo').addEventListener('click', (e) => {
+        sound.click();
+        state.turbo = !state.turbo;
+        e.currentTarget.setAttribute('aria-pressed', String(state.turbo));
+        e.currentTarget.classList.toggle('border-primary', state.turbo);
+        e.currentTarget.classList.toggle('text-primary', state.turbo);
+      });
+
+      function updateAutoplayBtn() {
+        const btn = document.getElementById('btn-autoplay');
+        btn.setAttribute('aria-pressed', String(state.autoplay));
+        btn.classList.toggle('border-primary', state.autoplay);
+        btn.classList.toggle('text-primary', state.autoplay);
+      }
+      document.getElementById('btn-autoplay').addEventListener('click', () => {
+        sound.click();
+        state.autoplay = !state.autoplay;
+        updateAutoplayBtn();
+        if (state.autoplay && !state.spinning) spinReels();
+      });
+
+      document.getElementById('btn-sound').addEventListener('click', () => {
+        sound.enabled = !sound.enabled;
+        if (sound.enabled) sound.click();
+        updateHUD();
+        saveState();
+      });
+
+      document.getElementById('btn-maxwin-collect').addEventListener('click', () => {
+        sound.click();
+        maxwinOverlay.classList.add('hidden');
+      });
+
+      const paytableDialog = document.getElementById('paytable-dialog');
+      document.getElementById('btn-paytable').addEventListener('click', () => { sound.click(); paytableDialog.showModal(); });
+      document.getElementById('btn-close-paytable').addEventListener('click', () => paytableDialog.close());
+      document.getElementById('btn-reset-credits').addEventListener('click', () => {
+        state.balance = 10000;
+        saveState();
+        updateHUD();
+        paytableDialog.close();
+      });
+
+      buildReels();
+      populatePaytable();
+      updateHUD();
+    })();
+  </script>
+
+
+</body></html>

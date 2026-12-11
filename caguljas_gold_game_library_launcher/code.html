@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caguljas Studio — Game Library</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#B91C1C',
+            'primary-dark': '#991B1B',
+            'on-primary': '#FFFFFF',
+            'background': '#FFFFFF',
+            'surface': '#F8FAFC',
+            'surface-card': '#FFFFFF',
+            'on-surface': '#0F172A',
+            'on-surface-variant': '#475569',
+            'outline': '#E2E8F0',
+            'crimson-tint': '#FEF2F2',
+          },
+          fontFamily: {
+            'display': ['"Cormorant Garamond"', 'serif'],
+            'body': ['"PT Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes modalWindowIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .launcher-animate-in {
+      animation: modalWindowIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Clean White & Crimson Top Navigation -->
+    <header class="sticky top-0 z-30 bg-background/95 backdrop-blur-md border-b border-outline">
+      <div class="max-w-[1360px] mx-auto px-6 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">casino</span>
+          </div>
+          <div>
+            <span class="font-display text-xl font-bold text-on-surface tracking-wide uppercase block leading-none">Caguljas Studio</span>
+            <span class="text-xs font-bold text-primary uppercase tracking-widest">Slot Game Platform</span>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-8" aria-label="Primary">
+          <a href="#library" class="text-sm font-bold text-primary uppercase tracking-wider border-b-2 border-primary pb-1">Game Library</a>
+          <span class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Virtual Credits Only</span>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-crimson-tint border border-primary/25">
+            <span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+            <div class="flex flex-col">
+              <span class="text-[11px] font-bold text-on-surface-variant uppercase leading-none">Balance</span>
+              <span id="lobby-balance" class="font-mono text-sm font-bold text-primary tabular-nums leading-tight">10,000.00</span>
+            </div>
+          </div>
+
+          <button id="btn-lobby-sound" type="button" aria-label="Toggle Platform Sound" aria-pressed="true" class="w-10 h-10 rounded-full bg-background border border-outline text-on-surface hover:border-primary hover:text-primary flex items-center justify-center transition-colors">
+            <span id="lobby-sound-icon" class="material-symbols-outlined text-xl" aria-hidden="true">volume_up</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main White & Red Game Library -->
+    <main id="library" class="flex-1 max-w-[1360px] w-full mx-auto px-6 py-12 flex flex-col gap-10">
+
+      <!-- Editorial Header -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-outline pb-8">
+        <div class="max-w-2xl flex flex-col gap-2">
+          <span class="text-xs font-bold text-primary uppercase tracking-widest">Flagship Release</span>
+          <h1 class="font-display text-4xl md:text-5xl font-bold text-on-surface tracking-tight">
+            Original Slot Games
+          </h1>
+          <p class="text-base text-on-surface-variant">
+            Select a title to launch it inside an integrated desktop game window. Simulated with virtual credits only—no deposits or real-money wagering.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-crimson-tint border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">verified</span>
+            <span>1 Playable Title</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Responsive Game Grid -->
+      <section aria-labelledby="games-heading" class="flex flex-col gap-6">
+        <div class="flex items-center justify-between">
+          <h2 id="games-heading" class="font-display text-2xl font-bold text-on-surface">Featured Games</h2>
+        </div>
+
+        <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 items-stretch">
+          <!-- Populated from GAMES_REGISTRY -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Clean White Footer -->
+    <footer class="border-t border-outline bg-background py-6 px-6">
+      <div class="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-4 text-sm text-on-surface-variant">
+        <span>Caguljas Studio — Simulated Virtual Credits Only</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-primary">HTML5 • CSS3 • Vanilla JS • Modular PHP</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =========================================================
+       REUSABLE ANIMATED MINI GAME WINDOW LAUNCHER MODAL
+       ========================================================= -->
+  <div id="game-launcher-backdrop" class="hidden fixed inset-0 z-50 bg-on-surface/80 backdrop-blur-sm flex items-center justify-center p-2 md:p-6" role="dialog" aria-modal="true" aria-labelledby="launcher-title">
+    <div id="game-launcher-window" class="launcher-animate-in w-full max-w-[1280px] h-[921px] bg-on-surface rounded-xl border-2 border-primary shadow-2xl flex flex-col overflow-hidden" data-stitch-vh="h-[921px]===h-[90vh]">
+
+      <!-- Compact Top Navigation Bar -->
+      <header class="flex items-center justify-between px-4 py-2.5 bg-background border-b border-outline shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">casino</span>
+          <h2 id="launcher-title" class="font-display text-lg font-bold text-on-surface tracking-wide">Book of Caguljas</h2>
+          <span id="launcher-tag" class="hidden sm:inline-flex px-2.5 py-0.5 rounded bg-crimson-tint text-primary text-xs font-bold uppercase">5×3 Slot</span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button id="btn-launcher-fullscreen" type="button" aria-label="Toggle Fullscreen" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface text-on-surface border border-outline hover:border-primary hover:text-primary transition-colors">
+            <span id="icon-fullscreen" class="material-symbols-outlined text-lg" aria-hidden="true">fullscreen</span>
+          </button>
+          <button id="btn-launcher-close" type="button" aria-label="Close Game Window" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface text-on-surface border border-outline hover:bg-primary hover:text-on-primary hover:border-primary transition-colors">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Game Content Frame -->
+      <div class="relative flex-1 w-full bg-on-surface overflow-hidden">
+        <iframe id="launcher-iframe" title="Active Slot Game" class="w-full h-full border-0" allow="autoplay; fullscreen"></iframe>
+      </div>
+
+    </div>
+  </div>
+
+  <script data-stitch-original-script="70882428bcd9c3ef===../../uploads/book-of-caguljas_-temple-of-gold-d5f75a.png">
+    (() => {
+      const GAMES_REGISTRY = [
+        {
+          id: 'book-of-caguljas',
+          title: 'Book of Caguljas',
+          category: 'Egyptian Slot • 5×3',
+          description: 'Expanding bonus symbols, 3 Laži Free Spins (Book of Laguljas), and the 5 Zalizaka Max Win.',
+          cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCSXSY8BIsT2xRB53IyhHGNwxCvm8llGEaid0kQt2aYDAnPubr1YCVP-flO570PwMCC4MN9mDmPb5GvzBVqkJqRQP7fXld8nGkL6HA6_nb2SFNZw1IQ3cKXm6YaL-izDmpQ6th0CQqVRbxpqnaFMjUGayUx0gQ8kUqODvuqtABBq9wFrszGc8eB8Qj5dGHVrm-N3Zc152Z7FHLRWjuUlUhGvT22s-7aA9KulexwV-BmEWNXWf76hNHbuu6C',
+          entryUrl: '../book_of_caguljas_slot_machine/code.html',
+          playable: true
+        }
+      ];
+
+      const STORAGE_KEY = 'caguljas_gold_state_v1';
+      let lobbySoundEnabled = true;
+
+      function syncLobbyHUD() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (typeof parsed.balance === 'number') {
+              document.getElementById('lobby-balance').textContent = parsed.balance.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+              });
+            }
+            if (typeof parsed.sound === 'boolean') lobbySoundEnabled = parsed.sound;
+          }
+        } catch (e) {}
+        document.getElementById('lobby-sound-icon').textContent = lobbySoundEnabled ? 'volume_up' : 'volume_off';
+      }
+
+      document.getElementById('btn-lobby-sound').addEventListener('click', () => {
+        lobbySoundEnabled = !lobbySoundEnabled;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const data = raw ? JSON.parse(raw) : { balance: 10000, betIndex: 2 };
+          data.sound = lobbySoundEnabled;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+        syncLobbyHUD();
+      });
+
+      const gamesGrid = document.getElementById('games-grid');
+
+      function renderGames() {
+        gamesGrid.innerHTML = '';
+        GAMES_REGISTRY.forEach(game => {
+          const card = document.createElement('article');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `Play ${game.title}`);
+          card.className = 'group relative overflow-hidden rounded-xl bg-surface-card border-2 border-outline hover:border-primary shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col h-full';
+
+          card.innerHTML = `
+            <div class="relative aspect-[3/4] w-full overflow-hidden bg-on-surface">
+              <img src="${game.cover}" alt="${game.title} Cover" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-108" />
+              <div class="absolute top-3 left-3 z-10">
+                <span class="inline-flex items-center px-2.5 py-1 rounded bg-background/95 text-primary text-xs font-bold uppercase tracking-wider shadow-sm">
+                  ${game.category}
+                </span>
+              </div>
+              <div class="absolute inset-0 bg-on-surface/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4">
+                <span class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-primary hover:bg-primary-dark text-on-primary text-sm font-bold uppercase tracking-wider shadow-xl transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                  <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_arrow</span>
+                  <span>Play</span>
+                </span>
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1 justify-between bg-background">
+              <div>
+                <h3 class="font-display text-xl font-bold text-on-surface group-hover:text-primary transition-colors">${game.title}</h3>
+                <p class="text-sm text-on-surface-variant mt-1 line-clamp-2">${game.description}</p>
+              </div>
+            </div>
+          `;
+
+          card.addEventListener('click', () => openGameLauncher(game));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openGameLauncher(game);
+            }
+          });
+          gamesGrid.appendChild(card);
+        });
+      }
+
+      const backdrop = document.getElementById('game-launcher-backdrop');
+      const launcherWindow = document.getElementById('game-launcher-window');
+      const launcherTitle = document.getElementById('launcher-title');
+      const launcherTag = document.getElementById('launcher-tag');
+      const launcherIframe = document.getElementById('launcher-iframe');
+      const iconFullscreen = document.getElementById('icon-fullscreen');
+
+      function openGameLauncher(game) {
+        launcherTitle.textContent = game.title;
+        launcherTag.textContent = game.category;
+        launcherIframe.src = game.entryUrl;
+        backdrop.classList.remove('hidden');
+        launcherWindow.classList.remove('launcher-animate-in');
+        void launcherWindow.offsetWidth;
+        launcherWindow.classList.add('launcher-animate-in');
+      }
+
+      function closeGameLauncher() {
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        backdrop.classList.add('hidden');
+        launcherIframe.src = 'about:blank';
+        syncLobbyHUD();
+      }
+
+      document.getElementById('btn-launcher-close').addEventListener('click', closeGameLauncher);
+      document.getElementById('btn-launcher-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) launcherWindow.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      });
+      document.addEventListener('fullscreenchange', () => {
+        iconFullscreen.textContent = document.fullscreenElement ? 'fullscreen_exit' : 'fullscreen';
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !backdrop.classList.contains('hidden') && !document.fullscreenElement) closeGameLauncher();
+      });
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeGameLauncher();
+      });
+
+      renderGames();
+      syncLobbyHUD();
+    })();
+  </script>
+
+
+</body></html>

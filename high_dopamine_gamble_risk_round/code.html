@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>High-Dopamine Gamble Risk Round — Book of Caguljas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F2CA50',
+        'on-primary': '#3C2F00',
+        'primary-container': '#D4AF37',
+        'on-primary-container': '#241A00',
+        'secondary': '#DAC58D',
+        'on-secondary': '#3C2F05',
+        'secondary-container': '#544519',
+        'on-secondary-container': '#F7E1A6',
+        'tertiary': '#BFCDFF',
+        'on-tertiary': '#082B72',
+        'tertiary-container': '#1E3366',
+        'on-tertiary-container': '#DBE1FF',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B0D14',
+        'on-background': '#EAE1D4',
+        'surface': '#11141E',
+        'surface-dim': '#0B0D14',
+        'surface-bright': '#262B3D',
+        'surface-container-lowest': '#080A10',
+        'surface-container-low': '#151926',
+        'surface-container': '#1B2030',
+        'surface-container-high': '#23293D',
+        'surface-container-highest': '#2C334A',
+        'on-surface': '#EAE1D4',
+        'surface-variant': '#363020',
+        'on-surface-variant': '#D0C5AF',
+        'outline': '#99907C',
+        'outline-variant': '#3D382B',
+        'inverse-surface': '#EAE1D4',
+        'inverse-on-surface': '#1F1B13',
+        'inverse-primary': '#735C00',
+        'gold-rim': '#D4AF37',
+        'navy-deep': '#0B1120',
+        'win-emerald': '#22C55E',
+        'on-win-emerald': '#052E16',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '320ms',
+        'modal-enter': '280ms',
+        'modal-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'modal-enter': '0ms',
+        'modal-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'modal-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'modal-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes cardPulse {
+      0%, 100% { box-shadow: 0 0 24px rgba(242, 202, 80, 0.45); transform: scale(1); }
+      50% { box-shadow: 0 0 44px rgba(242, 202, 80, 0.85); transform: scale(1.03); }
+    }
+    @keyframes cardFlip {
+      0% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(90deg) scale(1.08); }
+      100% { transform: rotateY(0deg) scale(1); }
+    }
+    .mystery-card-glow { animation: cardPulse 2s ease-in-out infinite; }
+    .card-flipping { animation: cardFlip 0.48s cubic-bezier(0.16, 1, 0.3, 1); }
+    .casino-plaque { background: linear-gradient(180deg, #1E2436 0%, #0D101A 100%); box-shadow: inset 0 1px 0 rgba(242, 202, 80, 0.35), 0 12px 32px rgba(0, 0, 0, 0.8); }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+
+  <div class="relative min-h-[1024px] w-full overflow-hidden flex flex-col justify-between bg-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrCkUsxwSlvDo08pcU-h3DCu-kxv45dc0ukR2yfBffDiwCUSv2TF8H1QTi8vfsTck3rdSyfHYTJ1829dNZJsSSGiTzAvu92MbuSl6Ay7DNfn0h8Aq15x9RQzQDJKJMLbFEqifTY2iU3ujOH4qDtXw-n1wGslFDzUSBRBTQ7AZsnEu7Rk1I5VHDLlAXS69OTsJ0ZfJre8eyG5JmybXcOtHbsJKgWMEaPXUpE7xlDCIzqGLlN5og4&#39;);"></div>
+    <div class="absolute inset-0 bg-background/75"></div>
+
+    <!-- Top Header -->
+    <header class="relative z-20 flex items-center justify-between px-gutter-lg py-gutter-sm bg-surface-container-lowest/80 backdrop-blur-md border-b border-gold-rim/35">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-label text-label-sm text-secondary uppercase tracking-wider">History:</span>
+        <div id="history-strip" class="flex items-center gap-gutter-xs">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwUFSoJwp_HxAJvod6352eBKyMu7lIKq-R7U8bjBxFju2Z8361mAeMvLQF9nxN3yrbxhL9ScjC90MegiC01pPnaFFiqa0qFe_baAcU0jvmeh5rQQaTOBQFGrE93mncTjNmkxKllsLKSh3uLTo-MnGarBSvYmzYg3jqGsax3E-w4tupv-RPdz6KQQ-l9YKCH89O1dln-c5b18pihxz3YIamCLpBxse9ZTQD2bG44dqh7-FQyijuDv8" alt="Book of Caguljas" class="h-12 md:h-16 w-auto object-contain">
+
+      <div class="casino-plaque px-gutter-md py-gutter-xs rounded-lg border border-gold-rim/40 flex flex-col items-end">
+        <span class="font-label text-label-sm text-secondary uppercase">Balance</span>
+        <span id="gamble-balance" class="font-mono text-mono-md text-on-surface tabular-nums">10,000.00</span>
+      </div>
+    </header>
+
+    <!-- Center Double-or-Nothing Stage -->
+    <main class="relative z-20 flex-1 flex items-center justify-center p-gutter-lg">
+      <div class="max-w-3xl w-full p-gutter-xl rounded-xl casino-plaque border-2 border-primary flex flex-col items-center gap-gutter-lg text-center">
+
+        <!-- Payout Ladder -->
+        <div class="grid grid-cols-2 gap-gutter-lg w-full max-w-md">
+          <div class="p-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant flex flex-col">
+            <span class="font-label text-label-sm text-secondary uppercase">Current Win</span>
+            <span id="current-win" class="font-mono text-headline-md text-on-surface tabular-nums">250.00</span>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-surface-container-lowest border border-primary flex flex-col">
+            <span class="font-label text-label-sm text-primary uppercase">Gamble to Win (2×)</span>
+            <span id="next-win" class="font-mono text-headline-md text-win-emerald tabular-nums">500.00</span>
+          </div>
+        </div>
+
+        <!-- Mystery Egyptian Card -->
+        <div id="card-stage" class="mystery-card-glow w-44 h-64 rounded-xl border-4 border-primary bg-surface-container-high flex flex-col items-center justify-center gap-gutter-sm select-none">
+          <img id="card-back-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBuPERA-PYoNbSE3pw4TM2Jr0HYDi2O-ZGEePTeHldpCyR13uVxxm98em1j56gd-M9o5uXy4sWBjxem1_5myUW1c_djNqdxpzTHhDeWHPguZRbhYaDjIf8N95pgr0mQB9ZHw4PTx29JWttbwsGL0e3Qq53FEqc2hd5EI-rLMSZllSedzepD5yyNVham3vAlU2vH8qBvu0K7LlTOw8cyujFzXSNAIESInE-b5DhQKFbzV2T6RYk63B1SyJ3vv9w" alt="Mystery Card" class="w-28 h-28 object-contain">
+          <span id="card-suit-text" class="font-display text-headline-md text-primary uppercase tracking-widest">?</span>
+        </div>
+
+        <p id="gamble-status" class="font-label text-label-lg text-secondary uppercase tracking-wider">
+          Pick RED or BLACK to Double Your Win!
+        </p>
+
+        <!-- RED / BLACK / COLLECT Controls -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md w-full">
+          <button id="btn-red" type="button" class="flex-1 min-w-[140px] py-gutter-md px-gutter-lg rounded-xl bg-error-container border-2 border-error text-on-error-container font-label text-title-lg uppercase tracking-wider hover:scale-105 active:scale-95 transition-transform shadow-xl">
+            RED
+          </button>
+
+          <button id="btn-collect" type="button" class="py-gutter-md px-gutter-xl rounded-full bg-primary text-on-primary font-label text-title-md uppercase tracking-wider hover:bg-primary-container active:scale-95 transition-transform shadow-xl">
+            Collect Win
+          </button>
+
+          <button id="btn-black" type="button" class="flex-1 min-w-[140px] py-gutter-md px-gutter-lg rounded-xl bg-surface-container-lowest border-2 border-gold-rim text-on-surface font-label text-title-lg uppercase tracking-wider hover:scale-105 active:scale-95 transition-transform shadow-xl">
+            BLACK
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="relative z-20 px-gutter-lg py-gutter-sm bg-surface-container-lowest/85 border-t border-gold-rim/30 text-center">
+      <span class="font-label text-label-sm text-secondary uppercase tracking-widest">50/50 Virtual Credit Risk Round • Up to 5× Doubles</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      let balance = 10000;
+      let currentWin = 250;
+      const history = ['RED', 'BLACK', 'RED', 'RED', 'BLACK'];
+      let busy = false;
+
+      const elBal = document.getElementById('gamble-balance');
+      const elCur = document.getElementById('current-win');
+      const elNext = document.getElementById('next-win');
+      const elCard = document.getElementById('card-stage');
+      const elSuit = document.getElementById('card-suit-text');
+      const elBackImg = document.getElementById('card-back-img');
+      const elStatus = document.getElementById('gamble-status');
+      const elHistory = document.getElementById('history-strip');
+
+      function fmt(n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+      function renderHUD() {
+        elBal.textContent = fmt(balance);
+        elCur.textContent = fmt(currentWin);
+        elNext.textContent = fmt(currentWin * 2);
+        elHistory.innerHTML = history.slice(-6).map(h =>
+          `<span class="w-6 h-8 rounded flex items-center justify-center text-label-sm font-bold border ${h === 'RED' ? 'bg-error-container text-on-error-container border-error' : 'bg-surface-container-lowest text-on-surface border-gold-rim/50'}">${h[0]}</span>`
+        ).join('');
+      }
+
+      function playGamble(choice) {
+        if (busy || currentWin <= 0) return;
+        busy = true;
+        const result = Math.random() < 0.5 ? 'RED' : 'BLACK';
+        history.push(result);
+
+        elCard.classList.remove('card-flipping');
+        void elCard.offsetWidth;
+        elCard.classList.add('card-flipping');
+
+        setTimeout(() => {
+          elBackImg.classList.add('hidden');
+          elSuit.textContent = result;
+          elCard.classList.toggle('bg-error-container', result === 'RED');
+          elCard.classList.toggle('bg-surface-container-lowest', result === 'BLACK');
+
+          if (choice === result) {
+            currentWin *= 2;
+            elStatus.textContent = `WON! Doubled to ${fmt(currentWin)} Credits!`;
+          } else {
+            currentWin = 0;
+            elStatus.textContent = `Busted! Card was ${result}. Resetting round...`;
+            setTimeout(() => {
+              currentWin = 250;
+              elBackImg.classList.remove('hidden');
+              elSuit.textContent = '?';
+              elCard.classList.remove('bg-error-container', 'bg-surface-container-lowest');
+              elStatus.textContent = 'Pick RED or BLACK to Double Your Win!';
+              renderHUD();
+            }, 1300);
+          }
+          renderHUD();
+          busy = false;
+        }, 240);
+      }
+
+      document.getElementById('btn-red').addEventListener('click', () => playGamble('RED'));
+      document.getElementById('btn-black').addEventListener('click', () => playGamble('BLACK'));
+      document.getElementById('btn-collect').addEventListener('click', () => {
+        if (currentWin <= 0) return;
+        balance += currentWin;
+        elStatus.textContent = `Collected ${fmt(currentWin)} Credits!`;
+        currentWin = 250;
+        renderHUD();
+      });
+
+      renderHUD();
+    })();
+  </script>
+
+
+</body></html>
